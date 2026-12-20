@@ -1,0 +1,35 @@
+{
+  "name": "gouveatech/console",
+  "description": "A PHP-first command line application library for the GouveaTech Framework.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["console", "cli", "commands", "framework"],
+  "homepage": "https://github.com/gouveatech/console",
+  "authors": [{ "name": "Angelo Gouvea", "homepage": "https://github.com/gouveatech" }],
+  "support": {
+    "issues": "https://github.com/gouveatech/console/issues",
+    "source": "https://github.com/gouveatech/console",
+    "security": "https://github.com/gouveatech/console/security/policy"
+  },
+  "require": { "php": ">=8.1 <8.6" },
+  "require-dev": {
+    "gouveatech/core": "^0.1.0",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^10.5"
+  },
+  "autoload": { "psr-4": { "GouveaTech\\Console\\": "src/" } },
+  "autoload-dev": { "psr-4": { "GouveaTech\\Console\\Tests\\": "tests/" } },
+  "scripts": {
+    "validate-metadata": "composer validate --strict",
+    "lint": "php scripts/lint.php",
+    "test": "phpunit --configuration phpunit.xml.dist",
+    "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+    "security-audit": "composer audit --locked",
+    "demo": "php examples/basic.php greet Ada",
+    "check": ["@validate-metadata", "@lint", "@test", "@analyse", "@security-audit", "@demo"],
+    "benchmark": "php benchmarks/run.php"
+  },
+  "config": { "sort-packages": true, "allow-plugins": {}, "platform-check": true, "platform": { "php": "8.1.0" } },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
