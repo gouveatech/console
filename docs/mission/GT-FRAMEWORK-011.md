@@ -4,8 +4,8 @@
 
 - Implemented standalone command APIs, bounded typed parsing, injectable output/prompts, optional Core resolution, documentation, tests, examples, and benchmarks.
 - Candidate scope remains v0.1.0; no tag, release, or Packagist publication is authorized by this mission.
-- Local gates pass on PHP 8.5.13; GitHub CI has not run yet because the empty remote has not received the first commit.
-- Next: commit and push the candidate, verify every CI job, record the final SHA/results, and release the governance reservation.
+- Local gates pass on PHP 8.5.13; functional commit `7010c58e93ad516d9d9788c477bc164ee2bdad8d` passed all 12 CI jobs.
+- Next: push this CI evidence in the mission report, verify that report commit's CI, and release the governance reservation.
 
 ## Scope and architecture
 
@@ -47,7 +47,7 @@ Memory reported 2,097,152 bytes before and after repeated dispatch, with a 2,097
 
 ## Publication and CI
 
-The target repository was initially empty. The candidate will be pushed to `main`; the first publication SHA and GitHub Actions results will be added after the remote run completes. The CI matrix is PHP 8.1–8.5 on Ubuntu and Windows, with an additional Core integration job and Code Audit/git-meta job.
+The target repository was initially empty. Functional SHA: `7010c58e93ad516d9d9788c477bc164ee2bdad8d`. GitHub Actions [run 50636920630](https://github.com/gouveatech/console/actions/runs/50636920630) passed 12/12 jobs: PHP 8.1–8.5 on Ubuntu and Windows, the scoped Core integration job, and the Code Audit/git-meta job. The report update will be pushed as a documentation-only commit and its CI will be checked before closure.
 
 No tag, stable release, or Packagist publication was created.
 
