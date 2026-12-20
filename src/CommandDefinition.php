@@ -8,6 +8,8 @@ use InvalidArgumentException;
 
 final class CommandDefinition
 {
+    private const RESERVED_OPTIONS = ['help', 'version', 'json', 'no-ansi'];
+
     /** @var array<string, ArgumentDefinition> */
     private array $argumentMap = [];
     /** @var array<string, OptionDefinition> */
@@ -45,6 +47,9 @@ final class CommandDefinition
             $this->argumentMap[$argument->name] = $argument;
         }
         foreach ($options as $option) {
+            if (in_array($option->name, self::RESERVED_OPTIONS, true) || $option->shortcut === 'h') {
+                throw new InvalidArgumentException("Option '--{$option->name}' uses a name or shortcut reserved for global options (--help, -h, --version, --json, --no-ansi).");
+            }
             if (isset($this->optionMap[$option->name])) {
                 throw new InvalidArgumentException("Option '--{$option->name}' is defined more than once.");
             }
@@ -54,6 +59,11 @@ final class CommandDefinition
             $this->optionMap[$option->name] = $option;
             if ($option->shortcut !== null) {
                 $this->shortcutMap[$option->shortcut] = $option;
+            }
+        }
+        foreach ($this->optionMap as $name => $option) {
+            if (str_starts_with($name, 'no-') && isset($this->optionMap[substr($name, 3)]) && $this->optionMap[substr($name, 3)]->type === ValueType::BOOLEAN) {
+                throw new InvalidArgumentException("Option '--{$name}' conflicts with the negated form of boolean option '--" . substr($name, 3) . "'.");
             }
         }
         $this->arguments = $arguments;

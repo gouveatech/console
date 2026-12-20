@@ -16,6 +16,9 @@
 
 ## Controls
 
+- Terminal sanitization removes ANSI/OSC sequences (linear time, even for unterminated floods), C0/C1 controls, bidirectional overrides and line separators, and replaces invalid UTF-8.
+- An output destination that throws cannot crash the run: the result is a defined exit code (the command's failure code, or 70 when a successful run could not be reported). `StreamOutput` ignores write errors such as a closed pipe, as CLI tools conventionally do.
+
 - Token count and size limits bound parser work.
 - Definitions constrain allowed names and value types; unknown and ambiguous syntax fails closed.
 - Scalar duplicate options are rejected; repeated values require an explicit repeatable definition.

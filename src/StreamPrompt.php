@@ -33,7 +33,7 @@ final class StreamPrompt implements PromptInterface
         }
         $suffix = $default ? ' [Y/n] ' : ' [y/N] ';
         $this->output->write(TextSanitizer::clean($question) . $suffix);
-        $answer = fgets($this->input);
+        $answer = fgets($this->input, 1024);
         if ($answer === false || trim($answer) === '') {
             return $default;
         }

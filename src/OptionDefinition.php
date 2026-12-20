@@ -23,8 +23,8 @@ final class OptionDefinition
         if (!preg_match('/^[a-zA-Z][a-zA-Z0-9-]*$/D', $name)) {
             throw new InvalidArgumentException('Option names must start with a letter and contain only letters, digits, or hyphens.');
         }
-        if ($shortcut !== null && !preg_match('/^[a-zA-Z0-9]$/D', $shortcut)) {
-            throw new InvalidArgumentException('Option shortcuts must be one letter or digit.');
+        if ($shortcut !== null && !preg_match('/^[a-zA-Z]$/D', $shortcut)) {
+            throw new InvalidArgumentException('Option shortcuts must be one letter; digits are ambiguous with negative numbers.');
         }
         if ($required && $default !== null) {
             throw new InvalidArgumentException('Required options cannot have a default value.');

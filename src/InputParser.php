@@ -76,8 +76,12 @@ final class InputParser
     {
         $pair = explode('=', substr($token, 2), 2);
         $name = $pair[0];
-        $negated = str_starts_with($name, 'no-');
-        $option = $definition->option($negated ? substr($name, 3) : $name);
+        $option = $definition->option($name);
+        $negated = false;
+        if ($option === null && str_starts_with($name, 'no-')) {
+            $negated = true;
+            $option = $definition->option(substr($name, 3));
+        }
         if ($option === null) {
             throw new ParsingException("Unknown option '--{$name}'.");
         }
@@ -123,7 +127,7 @@ final class InputParser
             return;
         }
         $raw = $tokens[++$index] ?? null;
-        if ($raw === null || (str_starts_with($raw, '-') && !in_array($option->type, [ValueType::INTEGER, ValueType::FLOAT], true))) {
+        if ($raw === null || (str_starts_with($raw, '-') && $raw !== '-' && !in_array($option->type, [ValueType::INTEGER, ValueType::FLOAT], true))) {
             throw new ParsingException("Option '{$token}' requires a value.");
         }
         $this->storeOption($option, ValueCaster::cast($raw, $option->type, "Option '--{$option->name}'"), $values, $seen);

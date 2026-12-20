@@ -38,7 +38,7 @@ Run `php bin/console greet Ada`, `php bin/console --help`, or `php bin/console g
 
 ## Arguments and options
 
-Use `ArgumentDefinition` and `OptionDefinition` to describe strings, integers, finite floats, and booleans. Long options accept `--name=value` or `--name value`; one-character shortcuts accept `-n value`. Boolean options accept `--flag`, `--no-flag`, and explicit values such as `--flag=false`. Repeatable value options return a list. Short option clusters are rejected to keep parsing unambiguous.
+Use `ArgumentDefinition` and `OptionDefinition` to describe strings, integers, finite floats, and booleans. Long options accept `--name=value` or `--name value`; one-character shortcuts accept `-n value`. Boolean options accept `--flag`, `--no-flag`, and explicit values such as `--flag=false`. Repeatable value options return a list. Short option clusters are rejected to keep parsing unambiguous. Shortcuts must be a single letter. `--help`, `-h`, `--version`, `--json` and `--no-ansi` belong to the application and cannot be declared by commands.
 
 Mark credentials as sensitive. `InputInterface::option()` still gives the command the value, while `options()` and `arguments()` return `[REDACTED]` for sensitive fields. Avoid writing secrets yourself. In production, unexpected exceptions become a generic error; `ConsoleException` is reserved for safe user-facing messages.
 

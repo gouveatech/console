@@ -67,7 +67,7 @@ final class Application
                 return $this->finish($renderOutput, $output, $json, $payload, ExitCode::SUCCESS->value, $this->version);
             }
             if ($filtered === [] || $filtered[0] === '--help' || $filtered[0] === '-h') {
-                $help = $this->applicationHelp($renderOutput->supportsAnsi());
+                $help = $this->applicationHelp();
                 return $this->finish($renderOutput, $output, $json, ['ok' => true, 'help' => $help], ExitCode::SUCCESS->value, $help);
             }
             $name = $filtered[0];
@@ -80,7 +80,7 @@ final class Application
                 throw new CommandNotFoundException();
             }
             if ($this->hasFlagBeforeSeparator($filtered, '--help') || $this->hasFlagBeforeSeparator($filtered, '-h')) {
-                $help = $this->commandHelp($definition, $renderOutput->supportsAnsi());
+                $help = $this->commandHelp($definition);
                 return $this->finish($renderOutput, $output, $json, ['ok' => true, 'help' => $help], ExitCode::SUCCESS->value, $help);
             }
             $effectivePrompts = $prompts;
@@ -111,20 +111,26 @@ final class Application
     /** @param array<string, mixed> $payload */
     private function finish(OutputInterface $renderOutput, OutputInterface $destination, bool $json, array $payload, int $code, ?string $human = null, bool $error = false): int
     {
-        if ($json) {
-            if ($renderOutput instanceof BufferedOutput && isset($payload['output'])) {
-                $payload['output'] = $renderOutput->messages();
+        try {
+            if ($json) {
+                if ($renderOutput instanceof BufferedOutput && isset($payload['output'])) {
+                    $payload['output'] = $renderOutput->messages();
+                }
+                $destination->writeLine(OutputFormatter::json($payload));
+            } elseif ($human !== null) {
+                $destination->writeLine($human, $error ? OutputChannel::STDERR : OutputChannel::STDOUT);
             }
-            $destination->writeLine(OutputFormatter::json($payload));
-        } elseif ($human !== null) {
-            $destination->writeLine($human, $error ? OutputChannel::STDERR : OutputChannel::STDOUT);
+        } catch (Throwable) {
+            // The destination cannot be written. Never let that escape as an uncaught exception: report the
+            // command's own failure code, or a software error if the command had succeeded.
+            return $code === ExitCode::SUCCESS->value ? ExitCode::SOFTWARE->value : $code;
         }
         return $code;
     }
 
-    private function applicationHelp(bool $ansi): string
+    private function applicationHelp(): string
     {
-        $title = $ansi ? "\033[1mAvailable commands\033[0m" : 'Available commands';
+        $title = 'Available commands';
         $definitions = $this->registry->definitions();
         usort($definitions, static fn (CommandDefinition $left, CommandDefinition $right): int => strcmp($left->name, $right->name));
         $rows = [];
@@ -134,9 +140,9 @@ final class Application
         return $title . PHP_EOL . ($rows === [] ? '(none)' : OutputFormatter::table(['Command', 'Description'], $rows)) . PHP_EOL . PHP_EOL . 'Use <command> --help for command details.';
     }
 
-    private function commandHelp(CommandDefinition $definition, bool $ansi): string
+    private function commandHelp(CommandDefinition $definition): string
     {
-        $title = $ansi ? "\033[1m{$definition->name}\033[0m" : $definition->name;
+        $title = $definition->name;
         $parts = [$title, TextSanitizer::clean($definition->description)];
         $usage = 'Usage: ' . $definition->name;
         foreach ($definition->arguments() as $argument) {
