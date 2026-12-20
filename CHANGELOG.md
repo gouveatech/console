@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-20
+
+### Fixed
+
+- Composer-installed examples now load the consumer's autoloader instead of looking for a nonexistent `vendor/` directory inside the package.
+
 ## 0.1.0 — 2026-12-20
 
 First stable release.

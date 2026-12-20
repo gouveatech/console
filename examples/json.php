@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+require __DIR__ . '/autoload.php';
 
 use GouveaTech\Console\Application;
 use GouveaTech\Console\CommandDefinition;
