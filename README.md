@@ -1,12 +1,20 @@
 # GouveaTech Console
 
-GouveaTech Console is a PHP-first command line library for registering and running named commands. It is independent of the GouveaTech Core package and uses PHP 8.1 through 8.5.
+GouveaTech Console v0.1.0 is a PHP-first command line library for registering and running named commands. It is independent of the GouveaTech Core package and supports PHP 8.1 through 8.5.
 
 ## Install
 
 ```sh
-composer require gouveatech/console
+composer require gouveatech/console:^0.1.0
 ```
+
+## Requirements
+
+- PHP `>=8.1 <8.6`.
+- Composer 2 for installation; no runtime Composer package or PHP extension dependencies.
+- MIT license.
+
+The Core service provider is optional. Applications using it must install a compatible public `gouveatech/core` release separately.
 
 ## Define and run a command
 
@@ -34,7 +42,7 @@ $commands->register(
 exit((new Application($commands, '0.1.0'))->run($argv));
 ```
 
-Run `php bin/console greet Ada`, `php bin/console --help`, or `php bin/console greet --help`. Global flags include `--version`, `--json`, and `--no-ansi`; they may follow the command, before an argument separator. Tokens after `--` remain positional input.
+Run `php bin/console greet Ada`, `php bin/console --help`, or `php bin/console greet --help`. Global flags include `--version`, `--json`, and `--no-ansi`; they may follow the command, before an argument separator. Tokens after `--` remain positional input. Parse errors and unknown commands return exit code 64; documented exit codes and command failure handling are listed in [the API reference](docs/API.md#exit-codes).
 
 ## Arguments and options
 
@@ -44,9 +52,9 @@ Mark credentials as sensitive. `InputInterface::option()` still gives the comman
 
 ## Output and prompts
 
-`OutputInterface` is injectable. `StreamOutput` sanitizes terminal escape and control sequences, while `BufferedOutput` supports deterministic tests. `OutputFormatter` provides plain lists, tables, and JSON helpers. Application `--json` captures command output and emits one JSON document, including errors.
+`OutputInterface` is injectable. `StreamOutput` sanitizes terminal escape and control sequences, while `BufferedOutput` supports deterministic tests. `OutputFormatter` provides plain lists, tables, and JSON helpers. Application `--json` captures command output and emits one JSON document, including errors. Built-in output is plain text and does not emit ANSI styling; `StreamOutput` strips ANSI sequences even when `supportsAnsi()` reports terminal capability. `--no-ansi` reports ANSI as unavailable to the command.
 
-Confirmation prompts default to No in non-interactive runs. The default stream adapter does not read passwords because PHP has no portable built-in no-echo terminal reader. Inject an approved `PromptInterface` implementation to read secrets; its `readSecret()` must fail closed if echo cannot be suppressed. The library never invokes a shell.
+Confirmation prompts default to No in non-interactive runs. The default stream adapter reads at most 1,023 bytes for a confirmation answer and does not read passwords because PHP has no portable built-in no-echo terminal reader. The library includes no password reader or password-length policy. Inject a platform-tested `PromptInterface` implementation to read secrets; it must suppress terminal echo, enforce an application-appropriate byte limit, and fail closed if echo cannot be suppressed. The library never invokes a shell.
 
 ## Optional Core integration
 

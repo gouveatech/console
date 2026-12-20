@@ -14,11 +14,11 @@
 
 `ArgumentDefinition` and `OptionDefinition` support `ValueType::STRING`, `INTEGER`, `FLOAT`, and `BOOLEAN`. Arguments are positional and required by default. Options may have one-character shortcuts, defaults, required status, repeatability, descriptions, and a sensitive marker. Required positional arguments cannot follow optional ones.
 
-`InputInterface::argument()` / `option()` return a typed value. `arguments()` / `options()` redact sensitive values. Repeatable options return lists. Confirmation returns false in non-interactive mode. Secret reading delegates to a prompt adapter and fails closed by default.
+`InputInterface::argument()` / `option()` return a typed value. `arguments()` / `options()` redact sensitive values. Repeatable options return lists. Confirmation returns false in non-interactive mode. The default stream confirmation reader reads at most 1,023 bytes per answer. Secret reading delegates to a prompt adapter and fails closed by default; no password reader or password-length policy is built in. A custom adapter must suppress terminal echo, enforce an application-appropriate byte limit, and fail closed if it cannot suppress echo.
 
 ## Output
 
-`OutputInterface` supports stdout/stderr channels and ANSI capability discovery. `StreamOutput` writes sanitized text. `BufferedOutput` captures messages for tests and structured JSON mode. `OutputFormatter` supplies `list()`, `table()`, and `json()` helpers.
+`OutputInterface` supports stdout/stderr channels and ANSI capability discovery. `StreamOutput` writes sanitized text. Built-in output and formatters do not emit ANSI styling; `StreamOutput` strips ANSI escape sequences whether or not `supportsAnsi()` is true. `--no-ansi` makes that capability false for the command. `BufferedOutput` captures messages for tests and structured JSON mode. `OutputFormatter` supplies `list()`, `table()`, and `json()` helpers.
 
 ## Exit codes
 
