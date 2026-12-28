@@ -1,18 +1,18 @@
 # GouveaTech Console
 
-GouveaTech Console v0.1.0 is a PHP-first command line library for registering and running named commands. It is independent of the GouveaTech Core package and supports PHP 8.1 through 8.5.
+GouveaTech Console v0.2.0 is a PHP-first command line library for registering and running named commands. It is independent of the GouveaTech Core package and supports PHP 8.1 through 8.5.
 
 ## Install
 
 ```sh
-composer require gouveatech/console:^0.1.0
+composer require gouveatech/console:^0.2.0
 ```
 
 ## Requirements
 
 - PHP `>=8.1 <8.6`.
 - Composer 2 for installation; no runtime Composer package or PHP extension dependencies.
-- MIT license.
+- Source-available license; see the [License section](#license).
 
 The Core service provider is optional. Applications using it must install a compatible public `gouveatech/core` release separately.
 
@@ -39,7 +39,7 @@ $commands->register(
     },
 );
 
-exit((new Application($commands, '0.1.0'))->run($argv));
+exit((new Application($commands, '0.2.0'))->run($argv));
 ```
 
 Run `php bin/console greet Ada`, `php bin/console --help`, or `php bin/console greet --help`. Global flags include `--version`, `--json`, and `--no-ansi`; they may follow the command, before an argument separator. Tokens after `--` remain positional input. Parse errors and unknown commands return exit code 64; documented exit codes and command failure handling are listed in [the API reference](docs/API.md#exit-codes).
@@ -71,3 +71,7 @@ composer benchmark -- 10000
 ```
 
 Benchmarks report local timings and memory for bootstrap, parsing, dispatch, help, JSON output, command registry scale, and repeated dispatch. They do not claim superiority over another console library.
+
+## License
+
+Version 0.2.0 is source-available under the MIT License, Commons Clause 1.0 and GouveaTech Commercial Integration and Attribution Addendum 1.0. It permits free use, study, modification, redistribution and integration into commercial software and paid SaaS products with substantial independent functionality, including where the package contributes substantially to product value. Selling or hosting the Software itself, or a substantially equivalent renamed or mechanically modified package, remains restricted. Preserve original notices and identify authorship accurately. The published 0.1.1 release remains under its original terms. This is not an OSI-approved Open Source license. See [LICENSE](LICENSE).

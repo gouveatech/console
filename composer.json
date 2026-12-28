@@ -2,7 +2,7 @@
   "name": "gouveatech/console",
   "description": "A PHP-first command line application library for the GouveaTech Framework.",
   "type": "library",
-  "license": "MIT",
+  "license": "(MIT AND LicenseRef-GouveaTech-Source-Available-1.0)",
   "keywords": ["console", "cli", "commands", "framework"],
   "homepage": "https://github.com/gouveatech/console",
   "authors": [{ "name": "Angelo Gouvea", "homepage": "https://github.com/gouveatech" }],
@@ -13,7 +13,7 @@
   },
   "require": { "php": ">=8.1 <8.6" },
   "require-dev": {
-    "gouveatech/core": "^0.1.0",
+    "gouveatech/core": "^0.2.1",
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^10.5"
   },
